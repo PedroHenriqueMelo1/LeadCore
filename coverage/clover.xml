@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1775759362805" clover="3.2.0">
-  <project timestamp="1775759362805" name="All files">
+<coverage generated="1775759378554" clover="3.2.0">
+  <project timestamp="1775759378554" name="All files">
     <metrics statements="27" coveredstatements="19" conditionals="4" coveredconditionals="3" methods="1" coveredmethods="1" elements="32" coveredelements="23" complexity="0" loc="27" ncloc="27" packages="1" files="1" classes="1"/>
     <file name="LoginController.ts" path="C:\dev\Garimpo\src\controllers\LoginController\LoginController.ts">
       <metrics statements="27" coveredstatements="19" conditionals="4" coveredconditionals="3" methods="1" coveredmethods="1"/>
