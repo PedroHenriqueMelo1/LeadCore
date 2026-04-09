@@ -1,7 +1,18 @@
+import { LoginController } from "./LoginController.ts"
 
 
-describe("Suit case for login controller", () => {
-    it("Testando", () => {
-        expect(1 + 1).toBe(2)
+describe("LoginController date validy cases", () => {
+    
+    test("Ensure return 400 if no login is provided ", () => {
+
+        const sut = new LoginController();
+
+       const request = {
+        body: {password: 'pepe'}
+       } 
+
+       const response =  sut.handle(request)
+
+       expect(response.statusCode).toBe(400)
     })
 })
