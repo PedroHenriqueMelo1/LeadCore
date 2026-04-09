@@ -3,8 +3,8 @@
    
     "rootDir": "./src",
     "outDir": "./dist",
-    "module": "node16",
-    "moduleResolution": "node16",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "target": "es2019",
     "esModuleInterop": true,
     "allowJs": true,
