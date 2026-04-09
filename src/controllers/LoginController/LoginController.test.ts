@@ -15,4 +15,18 @@ describe("LoginController date validy cases", () => {
 
        expect(response.statusCode).toBe(400)
     })
+
+
+       test("Ensure return 400 if no password is provided ", () => {
+
+        const sut = new LoginController();
+
+       const request = {
+        body: {login: 'pepe'}
+       } 
+
+       const response =  sut.handle(request)
+
+       expect(response.statusCode).toBe(400)
+    })
 })
