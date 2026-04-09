@@ -1,3 +1,4 @@
+import { MissingParamError } from "../helpers/MissingFieldError"
 
 export class LoginController {
   
@@ -10,9 +11,7 @@ export class LoginController {
          if(!body[field]) {
             return {
                 statusCode: 400,
-                body: {
-                    message: 'Missing login'
-                }
+                body: new MissingParamError(field)
             }
          }
       }
