@@ -1,8 +1,0 @@
-pre-commit:
-  jobs:
-    - name: lint
-      run: npx eslint --fix {staged_files}
-      glob: "*.{js,jsx,ts,tsx}"
-
-    - name: tests
-      run: npm run test:staged

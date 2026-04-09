@@ -4,6 +4,7 @@
     "typescript": "^6.0.2"
   },
   "devDependencies": {
+    "git-commit-msg-linter": "^5.0.8",
     "lefthook": "^2.1.5"
   }
 }
