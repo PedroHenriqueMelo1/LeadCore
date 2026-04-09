@@ -1,6 +1,7 @@
 import { MissingParamError } from "../helpers/MissingFieldError"
+import { Controller } from "../protocols/Controller"
 
-export class LoginController {
+export class LoginController implements Controller {
   
     handle(request: any) {
       const {body} = request 
