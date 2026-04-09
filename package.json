@@ -17,6 +17,7 @@
     "typescript-eslint": "^8.58.1"
   },
   "scripts": {
-    "test": "jest"
+    "test": "jest --passWithNoTests --watch",
+    "test:staged":  "jest --passWithNoTests"
   }
 }
