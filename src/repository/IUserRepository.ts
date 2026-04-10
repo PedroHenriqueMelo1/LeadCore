@@ -15,7 +15,7 @@ export class UserRepository {
         return query_result
         }
         catch(err) {
-                console.log(`Deu erro deu merda ${err}`)
+                console.log('')
         }
     }
 }

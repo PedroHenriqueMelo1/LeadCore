@@ -10,6 +10,8 @@ private PasswordProtection: PasswordProtection
 
    async execute(loginData: any) {
         
-    const {login} = loginData
+    const {password} = loginData
+
+     const passwordProtected = await this.PasswordProtection.hash(password)
   }
 }
