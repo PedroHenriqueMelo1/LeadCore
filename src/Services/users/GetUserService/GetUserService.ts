@@ -1,4 +1,5 @@
 import { PasswordProtection } from "../../../domain/providers/HashProvider"
+import { UserDataDTO } from "../protocols/UserDataDTO"
 
 
 export class GetUserService {
@@ -8,7 +9,7 @@ private PasswordProtection: PasswordProtection
     this.PasswordProtection = PasswordProtection
   }
 
-   async execute(loginData: any) {
+   async execute(loginData: UserDataDTO) {
         
     const {password} = loginData
 
