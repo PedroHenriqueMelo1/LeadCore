@@ -40,4 +40,25 @@ describe('Test UserServices cases', () => {
        // Aqui não estamos fazendo uma comparação exatamente igual, e sim comparando se pelo menos
        // uma propriedade existe no objeto de retorno.
     })
+
+
+
+    test('Ensure AuthenticateService return error if data no match', async () => {
+        const fakeRepo = new UserRepositoryInMemory()
+        const spyRepoMemory = jest.spyOn(fakeRepo, "fidnregisterbylogin")
+        const sut = new AuthenticateUserService(fakeRepo)
+          
+        const data = {
+            login: "pepe12",
+            password: "testmockado"
+        }
+
+       const  search_result = await sut.execute(data)
+
+       
+       expect(search_result).toEqual(new Error("Not found")) // Aqui validei se o serviço iria retornar uma instância de erro
+       // caso não encontrasse nenhum registro que batesse com o login.
+      
+
+    })
 })
