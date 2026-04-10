@@ -23,6 +23,7 @@
   },
   "scripts": {
     "test": "jest --silent --passWithNoTests",
-    "test:staged": "jest --passWithNoTests"
+    "test:staged": "jest  --passWithNoTests",
+    "test:modified": "jest --silent --onlyChanged"
   }
 }

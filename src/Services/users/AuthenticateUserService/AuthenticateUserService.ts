@@ -18,7 +18,7 @@ private repository: userRepository
 
       const consult_result = await this.repository.fidnregisterbylogin(login)
 
-    
+      
 
   }
 }

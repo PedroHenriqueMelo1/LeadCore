@@ -16,6 +16,27 @@ describe('Test UserServices cases', () => {
        const result = await sut.execute(data)
 
        
-       
+       expect(spyRepoMemory).toHaveBeenCalledWith("pepe")
+    })
+
+
+    test('Ensure UserRepository return a boolean', async () => {
+        const fakeRepo = new UserRepositoryInMemory()
+        const spyRepoMemory = jest.spyOn(fakeRepo, "fidnregisterbylogin")
+        const sut = new AuthenticateUserService(fakeRepo)
+          
+        const data = {
+            login: "pepe",
+            password: "testmockado"
+        }
+
+       await sut.execute(data)
+
+        
+       expect(await spyRepoMemory.mock.results[0].value).toEqual(expect.objectContaining({
+        login: 'pepe'
+       })) // expect toEqual ou seja igual há, e object. containing
+       // Aqui não estamos fazendo uma comparação exatamente igual, e sim comparando se pelo menos
+       // uma propriedade existe no objeto de retorno.
     })
 })
