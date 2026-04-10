@@ -1,12 +1,15 @@
 import { PasswordProtection } from "../../../domain/providers/HashProvider"
+import {userRepository} from '../../../repository/users/protocols/UserRepository'
 import { UserDataDTO } from "../protocols/UserDataDTO"
 
 
 export class AuthenticateUserService {
 private PasswordProtection: PasswordProtection
+private repository: userRepository
 
-  constructor(PasswordProtection: PasswordProtection) {
+  constructor(PasswordProtection: PasswordProtection, UserRepository: userRepository) {
     this.PasswordProtection = PasswordProtection
+    this.repository = UserRepository
   }
 
    async execute(loginData: UserDataDTO) {
