@@ -5,7 +5,7 @@ import { UserDataDTO } from "../Services/users/protocols/UserDataDTO";
 export class UserRepository {
 
 
-    async GetRegister(queryData: UserDataDTO) {
+    async findregisterbylogin(queryData: UserDataDTO) {
       const {login, password} = queryData
         try {
        const query_result = await pool.query(
@@ -16,7 +16,7 @@ export class UserRepository {
         return query_result
         }
         catch(err) {
-                console.log('')
+                 new Error(`Erro no repositório + ${err}`,)
         }
     }
 }
