@@ -1,8 +1,8 @@
 import pool from "../config/database";
-import { LoginDTO } from "./protocols/UserRepository";
+import { LoginDTO } from "./protocols/UserRepositoryDTO";
 
 
-export class UserRepository {
+export class UserRepository implements UserRepository{
 
 
     async findregisterbylogin(queryData: LoginDTO) {
