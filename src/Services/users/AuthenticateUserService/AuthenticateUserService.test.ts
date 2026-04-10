@@ -13,10 +13,10 @@ describe('Test UserServices cases', () => {
             password: "testmockado"
         }
 
-       const result = await sut.execute(data)
+     await sut.execute(data)
 
        
-       expect(spyRepoMemory).toHaveBeenCalledWith("pepe")
+       expect(spyRepoMemory).toHaveBeenCalledWith(data.login)
     })
 
 
@@ -32,9 +32,10 @@ describe('Test UserServices cases', () => {
 
        await sut.execute(data)
 
+       const returnSpyRepoMemory = await spyRepoMemory.mock.results[0].value
         
-       expect(await spyRepoMemory.mock.results[0].value).toEqual(expect.objectContaining({
-        login: 'pepe'
+       expect(returnSpyRepoMemory).toEqual(expect.objectContaining({
+            login: "pepe"
        })) // expect toEqual ou seja igual há, e object. containing
        // Aqui não estamos fazendo uma comparação exatamente igual, e sim comparando se pelo menos
        // uma propriedade existe no objeto de retorno.
