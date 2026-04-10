@@ -9,7 +9,7 @@ export class UserRepository {
       const {login, password} = queryData
         try {
        const query_result = await pool.query(
-        'SELECT * FROM users WHERE login = $1 AND password = $2',
+        'SELECT * FROM users WHERE login = $1',
         [login, password]
         )
 
