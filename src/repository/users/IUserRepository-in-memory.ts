@@ -11,7 +11,7 @@ import { userRepository } from "./protocols/UserRepository";
 import { UserRepositoryLogin } from "./protocols/UserRepositoryDTO";
 
 export class UserRepositoryInMemory implements userRepository {
-   private users: User[  ] = [{login: "pepe", password: "pepe95590"}]
+   private users: User[  ] = [{login: "pepe", password: "$2b$10$8B4kxizUr2qeNEMcykf2e.Vl4irg5E0OWdBqeWAyQJfY.rCcaqu5S"}]
 
    constructor() {
 

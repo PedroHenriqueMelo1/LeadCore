@@ -4,11 +4,11 @@ import { UserDataDTO } from "../protocols/UserDataDTO"
 
 
 export class AuthenticateUserService {
-// private PasswordProtection: PasswordProtection
+private PasswordProtection: PasswordProtection
 private repository: userRepository
 
-  constructor(UserRepository: userRepository) {
-   // this.PasswordProtection = PasswordProtection
+  constructor(PasswordProtection: PasswordProtection, UserRepository: userRepository) {
+    this.PasswordProtection = PasswordProtection
     this.repository = UserRepository
   }
 
@@ -18,10 +18,23 @@ private repository: userRepository
 
       const consult_result = await this.repository.fidnregisterbylogin(login)
 
-      
+
       if(!consult_result) {
 
         return new Error("Not found")
       }
+
+      const password_compare = await this.PasswordProtection.compare(password, consult_result.password)
+
+        if(!password_compare) {
+
+          return new Error("Password doesn't match")
+        }
+
+
+        return {
+          ok: true
+        }
+
   }
 }
