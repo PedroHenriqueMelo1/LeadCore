@@ -14,11 +14,14 @@ private repository: userRepository
 
    async execute(loginData: UserDataDTO) {
         
-    const {password, login} = loginData
+      const {password, login} = loginData
 
       const consult_result = await this.repository.fidnregisterbylogin(login)
 
       
+      if(!consult_result) {
 
+        return new Error("Not found")
+      }
   }
 }
