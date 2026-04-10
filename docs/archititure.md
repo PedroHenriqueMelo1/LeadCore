@@ -16,3 +16,24 @@ Após isso o Controllador deve chamar o Service ou um caso de uso para orquestra
 O Controllador não pode conhecer camadas como repository, nem lidar com regras de negócio.
 O Service fica encarregado de ser o "man-in-the-middle" ele conecta e orquestra as partes do nosso sistema, um exemplo é o Servico de validar usuário antes de fornecer um token, o serviço pede para o repositório buscar por aquele usuário no banco de dados, ele não fica é encarregado pela lógica de acesso ao banco de dados, porém pode validar lógicas de negócios e outras validações juntamente com o domínio.
 O Repositório é a infraestrutura de dados, ele tem como responsabilidade se comunicar diretamente com o serviço de banco de dados, podemos ter vários métodos diferentes de acordo com cada caso, SELECT, INSERT, DELETE, o repositório pode lidar com todas execções que envolvem conexão com banco de dados e também queries mal-formadas.
+
+
+Domínio
+Aqui temos todas as regras de negócio e entidades do nosso sistema, o domínio é o coração do nosso sistema, ele define o que  deve acontecer e é responsabilidade da infra adaptar isso, o domínio é a mais proxima do negócio em si, então é importante utilizar termos técnicos, já que estamos lidando com problemas reais, por exemplo quando fui criar a regra de negócio para validar e criptografar senhas coloquei "EncrypterHash" o domínio não tem que saber disso, a nomenclatura mais proxima do correto foi "PasswordProtection" manti a linguagem de negócios, e deixei que a infra resolvesse isso.
+
+Infraestrutura
+
+Essa parte lida exatamente com questões técnicas, bibliotecas e outras dependências de fora, a infraestrutura deve sempre lidar com a questão técnica, é extritamente proíbido que outra parte do sistema tenha essa responsabilidade, devemos sempre abstrair isso de outras partes.
+
+
+
+
+
+Dia 2:
+
+Hoje consegui implementar uma regra de negócio do dominio, a regra em específico era de que, toda senha precisava ser criptografada e validada.
+Implementei essa regra de negócio com um adapter do bcrypt, e injetei a dependência no serviço de autenticação.
+Também entendi a diferença entre DAO e Repository
+Criei algumas interfaces para facilitar e deixar a aplicação mais robusta.
+Aprendi também a criar um mock de database utilizando uma prática chamada "in-memory" basicamente em vez de eu lidar com a implementação real e banco de dados, utilizei um array e garanti que mock é igual o repositório com um contrato.
+Agora o serviço de Autenticação tem duas dependências, uma de validação de senhas usando o hash, outra para lidar com lógica de acesso do banco de dados
