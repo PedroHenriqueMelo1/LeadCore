@@ -10,6 +10,15 @@ describe("Suit case for Repository Users", () => {
     })
 
 
+    test("Ensure postgres return 0 row count, if data no exists", async () => {
+
+        const sut = new UserRepository()
+
+        const repository_consult = await sut.findregisterbylogin({login: 'uknown'})
+
+        expect(repository_consult?.rowCount).toBe(0)
+    })
+
 })
 
 
