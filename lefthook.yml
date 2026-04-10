@@ -5,4 +5,4 @@ pre-commit:
       glob: "*.{js,jsx,ts,tsx}"
 
     - name: tests
-      run: npm run test:staged
+      run: npm run test:staged {staged_files}

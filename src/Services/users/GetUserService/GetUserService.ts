@@ -2,7 +2,7 @@ import { PasswordProtection } from "../../../domain/providers/HashProvider"
 import { UserDataDTO } from "../protocols/UserDataDTO"
 
 
-export class GetUserService {
+export class AuthenticateUserService {
 private PasswordProtection: PasswordProtection
 
   constructor(PasswordProtection: PasswordProtection) {
@@ -11,8 +11,11 @@ private PasswordProtection: PasswordProtection
 
    async execute(loginData: UserDataDTO) {
         
-    const {password} = loginData
+    const {password, login} = loginData
 
-     const passwordProtected = await this.PasswordProtection.hash(password)
+    
+
+    
+
   }
 }
