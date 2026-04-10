@@ -6,11 +6,11 @@ export class UserRepository {
 
 
     async findregisterbylogin(queryData: UserDataDTO) {
-      const {login, password} = queryData
+      const {login} = queryData
         try {
        const query_result = await pool.query(
         'SELECT * FROM users WHERE login = $1',
-        [login, password]
+        [login]
         )
 
         return query_result
