@@ -1,4 +1,4 @@
-import { PasswordProtection } from "../../../domain/providers/HashProvider"
+import { PasswordProtection } from "../../../domain/providers/PasswordProtection"
 import {userRepository} from '../../../repository/users/protocols/UserRepository'
 import { UserDataDTO } from "../protocols/UserDataDTO"
 

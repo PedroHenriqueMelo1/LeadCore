@@ -1,5 +1,5 @@
 import bcrypt from 'bcrypt'
-import { PasswordProtection } from '../../domain/providers/HashProvider'
+import { PasswordProtection } from '../../domain/providers/PasswordProtection'
 
 
 export class BcryptAdapter implements PasswordProtection{
