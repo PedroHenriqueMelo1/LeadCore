@@ -46,7 +46,6 @@ describe('Test UserServices cases', () => {
 
     test('Ensure AuthenticateService return error if data no match', async () => {
         const fakeRepo = new UserRepositoryInMemory()
-        const spyRepoMemory = jest.spyOn(fakeRepo, "fidnregisterbylogin")
         const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo)
           
         const data = {
@@ -66,7 +65,6 @@ describe('Test UserServices cases', () => {
 
     test('Ensure AuthenticateService return error if data no match', async () => {
         const fakeRepo = new UserRepositoryInMemory()
-        const spyRepoMemory = jest.spyOn(fakeRepo, "fidnregisterbylogin")
         const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo)
           
         const data = {
@@ -129,7 +127,6 @@ describe('Test UserServices cases', () => {
 
     test('Ensure PasswordHasher return a error if password not matchs', async () => {
         const implementBcrypter = new BcryptAdapter()
-        const spyRepoMemory = jest.spyOn(implementBcrypter, "compare")
         const sut = new AuthenticateUserService(implementBcrypter, new UserRepositoryInMemory())
           
         const data = {
