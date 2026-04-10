@@ -1,16 +1,16 @@
 import pool from "../../config/database";
-import { LoginDTO } from "./protocols/UserRepositoryDTO";
+import { UserRepositoryLogin } from "./protocols/UserRepositoryDTO";
 
 
 export class UserRepository implements UserRepository{
 
 
-    async findregisterbylogin(queryData: LoginDTO) {
-      const {login} = queryData
+    async findregisterbylogin(logindata: UserRepositoryLogin) {
+      
         try {
        const query_result = await pool.query(
         'SELECT * FROM users WHERE login = $1',
-        [login]
+        [logindata]
         )
 
         return query_result

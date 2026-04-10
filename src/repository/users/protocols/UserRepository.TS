@@ -1,9 +1,8 @@
-import { LoginDTO } from "./UserRepositoryDTO";
-import {userRepository} from './UserRepository'
+import { UserRepositoryLogin } from "./UserRepositoryDTO";
 
 export interface userRepository {
 
-     fidnregisterbylogin(queryData: LoginDTO): Promise<any>
+     fidnregisterbylogin(login: UserRepositoryLogin): Promise<any>
 
 
 

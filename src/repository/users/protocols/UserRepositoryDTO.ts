@@ -1,3 +1,3 @@
-export interface LoginDTO {
-    login: string
-}
+export type UserRepositoryLogin = string
+    
+

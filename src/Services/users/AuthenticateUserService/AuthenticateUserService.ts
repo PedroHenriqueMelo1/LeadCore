@@ -4,11 +4,11 @@ import { UserDataDTO } from "../protocols/UserDataDTO"
 
 
 export class AuthenticateUserService {
-private PasswordProtection: PasswordProtection
+// private PasswordProtection: PasswordProtection
 private repository: userRepository
 
-  constructor(PasswordProtection: PasswordProtection, UserRepository: userRepository) {
-    this.PasswordProtection = PasswordProtection
+  constructor(UserRepository: userRepository) {
+   // this.PasswordProtection = PasswordProtection
     this.repository = UserRepository
   }
 
@@ -16,7 +16,7 @@ private repository: userRepository
         
     const {password, login} = loginData
 
-    
+      const consult_result = await this.repository.fidnregisterbylogin(login)
 
     
 
