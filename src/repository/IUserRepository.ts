@@ -1,10 +1,11 @@
 import pool from "../config/database";
+import { UserDataDTO } from "../Services/users/protocols/UserDataDTO";
 
 
 export class UserRepository {
 
 
-    async GetRegister(queryData: any) {
+    async GetRegister(queryData: UserDataDTO) {
       const {login, password} = queryData
         try {
        const query_result = await pool.query(
