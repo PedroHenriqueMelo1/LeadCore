@@ -1,11 +1,11 @@
 import pool from "../config/database";
-import { UserDataDTO } from "../Services/users/protocols/UserDataDTO";
+import { LoginDTO } from "./protocols/UserRepository";
 
 
 export class UserRepository {
 
 
-    async findregisterbylogin(queryData: UserDataDTO) {
+    async findregisterbylogin(queryData: LoginDTO) {
       const {login} = queryData
         try {
        const query_result = await pool.query(
