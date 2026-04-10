@@ -1,4 +1,4 @@
-import { AuthenticateUserService } from "./GetUserService";
+import { AuthenticateUserService } from "./AuthenticateUserService";
 import { BcryptAdapter } from "../../../infra/bcrypt/bcrypt";
 
 describe('Test UserServices cases', () => {
