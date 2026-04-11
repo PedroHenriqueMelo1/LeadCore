@@ -6,7 +6,7 @@ export class LoginController implements Controller {
     handle(request: any) {
       const {body} = request 
 
-      const fields = ['login', 'password']
+      const fields = ['email', 'password']
 
       for(const field of fields) {
          if(!body[field]) {

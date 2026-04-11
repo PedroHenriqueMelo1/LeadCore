@@ -4,7 +4,7 @@ import { LoginController } from "./LoginController.ts"
 
 describe("LoginController date validy cases", () => {
     
-    test("Ensure return 400 if no login is provided ", () => {
+    test("Ensure return 400 if no email is provided ", () => {
 
         const sut = new LoginController();
 
@@ -15,7 +15,7 @@ describe("LoginController date validy cases", () => {
        const response =  sut.handle(request)
 
        expect(response.statusCode).toBe(400)
-       expect(response.body).toEqual(new MissingParamError("login"))
+       expect(response.body).toEqual(new MissingParamError("email"))
     })
 
 
@@ -24,7 +24,7 @@ describe("LoginController date validy cases", () => {
         const sut = new LoginController();
 
        const request = {
-        body: {login: 'pepe'}
+        body: {email: 'pepe@gmail.com'}
        } 
 
        const response =  sut.handle(request)
