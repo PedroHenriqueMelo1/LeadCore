@@ -17,7 +17,7 @@ private repository: userRepository
         
       const {password, login} = loginData
 
-      const consult_result = await this.repository.fidnregisterbylogin(login)
+      const consult_result = await this.repository.findregisterbylogin(login)
 
 
       if(!consult_result) {

@@ -9,7 +9,7 @@ describe('Test UserServices cases', () => {
 
     test('Ensure UserRepository has called with correct params', async () => {
         const fakeRepo = new UserRepositoryInMemory()
-        const spyRepoMemory = jest.spyOn(fakeRepo, "fidnregisterbylogin")
+        const spyRepoMemory = jest.spyOn(fakeRepo, "findregisterbylogin")
         const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo)
           
         const data = {
@@ -26,7 +26,7 @@ describe('Test UserServices cases', () => {
 
     test('Ensure UserRepository return correct params', async () => {
         const fakeRepo = new UserRepositoryInMemory()
-        const spyRepoMemory = jest.spyOn(fakeRepo, "fidnregisterbylogin")
+        const spyRepoMemory = jest.spyOn(fakeRepo, "findregisterbylogin")
         const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo)
           
         const data = {

@@ -17,7 +17,7 @@ export class UserRepositoryInMemory implements userRepository {
 
    }
 
-   fidnregisterbylogin(loginData: UserRepositoryLogin): Promise<any> {
+   findregisterbylogin(loginData: UserRepositoryLogin): Promise<any> {
         
 
         const userFound = this.users.find(user => user.login === loginData)
