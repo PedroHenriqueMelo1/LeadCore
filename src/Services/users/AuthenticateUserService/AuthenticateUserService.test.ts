@@ -2,7 +2,8 @@ import { AuthenticateUserService } from "./AuthenticateUserService";
 import { UserRepositoryInMemory } from "../../../repository/users/IUserRepository-in-memory";
 import { BcryptAdapter } from "../../../infra/bcrypt/bcrypt";
 import { QueryNotFound } from "../../errors/QueryNotFound";
-import { Query } from "pg";
+import { PasswordDontMatch } from "../../errors/PasswordDontMatch";
+
 
 describe('Test UserServices cases', () => {
 
@@ -138,7 +139,7 @@ describe('Test UserServices cases', () => {
 
        const search_result =  await sut.execute(data)
 
-       expect(search_result).toEqual(new Error("Password doesn't match"))
+       expect(search_result).toEqual(new PasswordDontMatch("Password doesn't match"))
 
    
       

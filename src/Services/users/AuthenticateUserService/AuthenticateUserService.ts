@@ -2,6 +2,7 @@ import { PasswordProtection } from "../../../domain/providers/PasswordProtection
 import {userRepository} from '../../../repository/users/protocols/UserRepository'
 import { UserDataDTO } from "../protocols/UserDataDTO"
 import { QueryNotFound } from "../../errors/QueryNotFound"
+import { PasswordDontMatch } from "../../errors/PasswordDontMatch"
 
 export class AuthenticateUserService {
 private PasswordProtection: PasswordProtection
@@ -28,7 +29,7 @@ private repository: userRepository
 
         if(!password_compare) {
 
-          return new Error("Password doesn't match")
+          return new PasswordDontMatch("Password doesn't match")
         }
 
         
