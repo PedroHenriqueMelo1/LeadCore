@@ -1,6 +1,8 @@
 import { AuthenticateUserService } from "./AuthenticateUserService";
 import { UserRepositoryInMemory } from "../../../repository/users/IUserRepository-in-memory";
 import { BcryptAdapter } from "../../../infra/bcrypt/bcrypt";
+import { QueryNotFound } from "../../errors/QueryNotFound";
+import { Query } from "pg";
 
 describe('Test UserServices cases', () => {
 
@@ -56,7 +58,7 @@ describe('Test UserServices cases', () => {
        const  search_result = await sut.execute(data)
 
        
-       expect(search_result).toEqual(new Error("Not found")) // Aqui validei se o serviço iria retornar uma instância de erro
+       expect(search_result).toEqual(new QueryNotFound("Not found")) // Aqui validei se o serviço iria retornar uma instância de erro
        // caso não encontrasse nenhum registro que batesse com o login.
       
 
@@ -75,7 +77,7 @@ describe('Test UserServices cases', () => {
        const  search_result = await sut.execute(data)
 
        
-       expect(search_result).toEqual(new Error("Not found")) // Aqui validei se o serviço iria retornar uma instância de erro
+       expect(search_result).toEqual(new QueryNotFound("Not found")) // Aqui validei se o serviço iria retornar uma instância de erro
        // caso não encontrasse nenhum registro que batesse com o login.
       
 

@@ -1,7 +1,7 @@
 import { PasswordProtection } from "../../../domain/providers/PasswordProtection"
 import {userRepository} from '../../../repository/users/protocols/UserRepository'
 import { UserDataDTO } from "../protocols/UserDataDTO"
-
+import { QueryNotFound } from "../../errors/QueryNotFound"
 
 export class AuthenticateUserService {
 private PasswordProtection: PasswordProtection
@@ -21,7 +21,7 @@ private repository: userRepository
 
       if(!consult_result) {
 
-        return new Error("Not found")
+        return new QueryNotFound("Not found")
       }
 
       const password_compare = await this.PasswordProtection.compare(password, consult_result.password)
@@ -31,6 +31,7 @@ private repository: userRepository
           return new Error("Password doesn't match")
         }
 
+        
 
         return {
           ok: true
