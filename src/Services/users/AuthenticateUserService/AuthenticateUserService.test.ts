@@ -13,14 +13,14 @@ describe('Test UserServices cases', () => {
         const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo)
           
         const data = {
-            login: "pepe",
+            email: "pepe@gmail.com",
             password: "testmockado"
         }
 
      await sut.execute(data)
 
        
-       expect(spyRepoMemory).toHaveBeenCalledWith(data.login)
+       expect(spyRepoMemory).toHaveBeenCalledWith(data.email)
     })
 
 
@@ -30,7 +30,7 @@ describe('Test UserServices cases', () => {
         const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo)
           
         const data = {
-            login: "pepe",
+            email: "pepe@gmail.com",
             password: "testmockado"
         }
 
@@ -39,7 +39,7 @@ describe('Test UserServices cases', () => {
        const returnSpyRepoMemory = await spyRepoMemory.mock.results[0].value
         
        expect(returnSpyRepoMemory).toEqual(expect.objectContaining({
-            login: "pepe"
+            email: "pepe@gmail.com"
        })) // expect toEqual ou seja igual há, e object. containing
        // Aqui não estamos fazendo uma comparação exatamente igual, e sim comparando se pelo menos
        // uma propriedade existe no objeto de retorno.
@@ -49,34 +49,18 @@ describe('Test UserServices cases', () => {
 
     test('Ensure AuthenticateService return error if data no match', async () => {
         const fakeRepo = new UserRepositoryInMemory()
+        const spyRepo = jest.spyOn(fakeRepo, "findregisterbylogin")
         const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo)
           
         const data = {
-            login: "pepe12",
+            email: "naoexiste@gmail.com",
             password: "testmockado"
         }
 
        const  search_result = await sut.execute(data)
 
-       
-       expect(search_result).toEqual(new QueryNotFound("Not found")) // Aqui validei se o serviço iria retornar uma instância de erro
-       // caso não encontrasse nenhum registro que batesse com o login.
-      
 
-    })
-
-
-    test('Ensure AuthenticateService return error if data no match', async () => {
-        const fakeRepo = new UserRepositoryInMemory()
-        const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo)
-          
-        const data = {
-            login: "pepe12",
-            password: "testmockado"
-        }
-
-       const  search_result = await sut.execute(data)
-
+     
        
        expect(search_result).toEqual(new QueryNotFound("Not found")) // Aqui validei se o serviço iria retornar uma instância de erro
        // caso não encontrasse nenhum registro que batesse com o login.
@@ -91,7 +75,7 @@ describe('Test UserServices cases', () => {
         const sut = new AuthenticateUserService(implementBcrypter, new UserRepositoryInMemory())
           
         const data = {
-            login: "pepe",
+            email: "pepe@gmail.com",
             password: "testmockado"
         }
 
@@ -112,7 +96,7 @@ describe('Test UserServices cases', () => {
         const sut = new AuthenticateUserService(implementBcrypter, new UserRepositoryInMemory())
           
         const data = {
-            login: "pepe",
+            email: "pepe@gmail.com",
             password: "testmockado"
         }
 
@@ -133,7 +117,7 @@ describe('Test UserServices cases', () => {
         const sut = new AuthenticateUserService(implementBcrypter, new UserRepositoryInMemory())
           
         const data = {
-            login: "pepe",
+            email: "pepe@gmail.com",
             password: "testmockado32"
         }
 

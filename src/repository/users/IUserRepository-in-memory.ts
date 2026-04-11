@@ -3,7 +3,7 @@
 
 
 type User = {
-   login: string,
+   email: string,
    password: string
 }
 
@@ -11,7 +11,7 @@ import { userRepository } from "./protocols/UserRepository";
 import { UserRepositoryLogin } from "./protocols/UserRepositoryDTO";
 
 export class UserRepositoryInMemory implements userRepository {
-   private users: User[  ] = [{login: "pepe", password: "$2b$10$8B4kxizUr2qeNEMcykf2e.Vl4irg5E0OWdBqeWAyQJfY.rCcaqu5S"}]
+   private users: User[] = [{email: "pepe@gmail.com", password: "$2b$10$8B4kxizUr2qeNEMcykf2e.Vl4irg5E0OWdBqeWAyQJfY.rCcaqu5S"}]
 
    constructor() {
 
@@ -20,7 +20,7 @@ export class UserRepositoryInMemory implements userRepository {
    findregisterbylogin(loginData: UserRepositoryLogin): Promise<any> {
         
 
-        const userFound = this.users.find(user => user.login === loginData)
+        const userFound = this.users.find(user => user.email === loginData)
 
 
 

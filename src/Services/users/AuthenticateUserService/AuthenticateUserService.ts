@@ -1,6 +1,6 @@
 import { PasswordProtection } from "../../../domain/providers/PasswordProtection"
 import {userRepository} from '../../../repository/users/protocols/UserRepository'
-import { UserDataDTO } from "../protocols/UserDataDTO"
+import { LoginRequest } from "../protocols/LoginRequestData"
 import { QueryNotFound } from "../../errors/QueryNotFound"
 import { PasswordDontMatch } from "../../errors/PasswordDontMatch"
 
@@ -13,17 +13,21 @@ private repository: userRepository
     this.repository = UserRepository
   }
 
-   async execute(loginData: UserDataDTO) {
+   async execute(data: LoginRequest) {
         
-      const {password, login} = loginData
+      const {password, email} = data
 
-      const consult_result = await this.repository.findregisterbylogin(login)
+      const consult_result = await this.repository.findregisterbylogin(email)
 
 
       if(!consult_result) {
+        console.log(consult_result)
 
         return new QueryNotFound("Not found")
       }
+
+      console.log({RequestServiceMail: email})
+
 
       const password_compare = await this.PasswordProtection.compare(password, consult_result.password)
 
