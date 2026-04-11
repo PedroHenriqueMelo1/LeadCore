@@ -1,4 +1,4 @@
-import { MissingParamError } from "../helpers/MissingFieldError"
+import { MissingParamError } from "../errors/MissingFieldError"
 import { Controller } from "../protocols/Controller"
 
 export class LoginController implements Controller {

@@ -1,4 +1,4 @@
-import { MissingParamError } from "../helpers/MissingFieldError.ts";
+import { MissingParamError } from "../errors/MissingFieldError.ts";
 import { LoginController } from "./LoginController.ts"
 
 
