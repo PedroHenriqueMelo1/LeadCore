@@ -1,0 +1,9 @@
+{
+  "profile": "openai",
+  "env": {
+    "OPENAI_BASE_URL": "https://api.fireworks.ai/inference/v1/chat/completions",
+    "OPENAI_MODEL": "accounts/fireworks/models/qwen3p6-plus",
+    "OPENAI_API_KEY": "fw_F8EJEYoLckzWt7rHNpbT4u"
+  },
+  "createdAt": "2026-04-22T18:52:52.739Z"
+}

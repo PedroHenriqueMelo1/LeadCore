@@ -46,7 +46,7 @@ describe('LoginController cases', () => {
 
     test('Ensure return 401 if password wrong', async () => {
         const serviceMock = makeAuthServiceMock()
-        serviceMock.execute.mockResolvedValue(new PasswordDontMatch('x'))
+        serviceMock.execute.mockResolvedValue(new PasswordDontMatch())
         const sut = new LoginController(serviceMock)
 
         const result = await sut.handle({

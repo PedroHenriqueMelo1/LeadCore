@@ -1,132 +1,97 @@
-import { AuthenticateUserService } from "./service";
-import { UserRepositoryInMemory } from "../../../repository/users/in-memory";
-import { BcryptAdapter } from "../../../infra/bcrypt/bcrypt";
-import { QueryNotFound } from "../../errors/QueryNotFound";
-import { PasswordDontMatch } from "../../errors/PasswordDontMatch";
+import { AuthenticateUserService } from './service'
+import { UserRepositoryInMemory } from '../../../repository/users/in-memory'
+import { BcryptAdapter } from '../../../infra/bcrypt/bcrypt'
+import { QueryNotFound } from '../../errors/QueryNotFound'
+import { PasswordDontMatch } from '../../errors/PasswordDontMatch'
 
+const makeCredentialSignerMock = () => ({
+    sign: jest.fn().mockReturnValue('jwt_token_fake')
+})
 
 describe('Test UserServices cases', () => {
 
     test('Ensure UserRepository has called with correct params', async () => {
         const fakeRepo = new UserRepositoryInMemory()
-        const spyRepoMemory = jest.spyOn(fakeRepo, "findRegisterbylogin")
-        const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo)
-          
+        const spyRepoMemory = jest.spyOn(fakeRepo, 'findRegisterbylogin')
+        const credentialSignerMock = makeCredentialSignerMock()
+        const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo, credentialSignerMock)
+
         const data = {
-            email: "pepe@gmail.com",
-            password: "testmockado"
+            email: 'pepe@gmail.com',
+            password: 'testmockado'
         }
 
-     await sut.execute(data)
+        await sut.execute(data)
 
-       
-       expect(spyRepoMemory).toHaveBeenCalledWith({email: data.email})
+        expect(spyRepoMemory).toHaveBeenCalledWith({ email: data.email })
     })
 
 
     test('Ensure UserRepository return correct params', async () => {
         const fakeRepo = new UserRepositoryInMemory()
-        const spyRepoMemory = jest.spyOn(fakeRepo, "findRegisterbylogin")
-        const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo)
-          
+        const spyRepoMemory = jest.spyOn(fakeRepo, 'findRegisterbylogin')
+        const credentialSignerMock = makeCredentialSignerMock()
+        const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo, credentialSignerMock)
+
         const data = {
-            email: "pepe@gmail.com",
-            password: "testmockado"
+            email: 'pepe@gmail.com',
+            password: 'testmockado'
         }
 
-       await sut.execute(data)
+        await sut.execute(data)
 
-       const returnSpyRepoMemory = await spyRepoMemory.mock.results[0].value
-        
-       expect(returnSpyRepoMemory).toEqual(expect.objectContaining({
-            email: "pepe@gmail.com"
-       })) // expect toEqual ou seja igual há, e object. containing
-       // Aqui não estamos fazendo uma comparação exatamente igual, e sim comparando se pelo menos
-       // uma propriedade existe no objeto de retorno.
+        const returnSpyRepoMemory = await spyRepoMemory.mock.results[0].value
+
+        expect(returnSpyRepoMemory).toEqual(expect.objectContaining({
+            email: 'pepe@gmail.com'
+        }))
     })
 
 
 
     test('Ensure AuthenticateService return error if data no match', async () => {
         const fakeRepo = new UserRepositoryInMemory()
-        const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo)
-          
+        const credentialSignerMock = makeCredentialSignerMock()
+        const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo, credentialSignerMock)
+
         const data = {
-            email: "naoexiste@gmail.com",
-            password: "testmockado"
+            email: 'pepe@gmail.com',
+            password: 'senhaerrada'
         }
 
-       const  search_result = await sut.execute(data)
+        const result = await sut.execute(data)
 
-
-     
-       
-       expect(search_result).toEqual(new QueryNotFound(data.email)) // Aqui validei se o serviço iria retornar uma instância de erro
-       // caso não encontrasse nenhum registro que batesse com o login.
-      
-
+        expect(result).toEqual(new PasswordDontMatch())
     })
 
+    test('Ensure AuthenticateService return QueryNotFound if email no match', async () => {
+        const fakeRepo = new UserRepositoryInMemory()
+        const credentialSignerMock = makeCredentialSignerMock()
+        const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo, credentialSignerMock)
 
-     test('Ensure PasswordHasher has called with correct params', async () => {
-        const implementBcrypter = new BcryptAdapter()
-        const spyRepoMemory = jest.spyOn(implementBcrypter, "compare")
-        const sut = new AuthenticateUserService(implementBcrypter, new UserRepositoryInMemory())
-          
         const data = {
-            email: "pepe@gmail.com",
-            password: "testmockado"
+            email: 'errado@gmail.com',
+            password: 'testmockado'
         }
 
-      await sut.execute(data)
+        const result = await sut.execute(data)
 
-      
-       expect(spyRepoMemory).toHaveBeenCalledWith(data.password, expect.anything())
-      
-
+        expect(result).toEqual(new QueryNotFound('errado@gmail.com'))
     })
 
+    test('Ensure AuthenticateService returns { ok: true, token } on success', async () => {
+        const fakeRepo = new UserRepositoryInMemory()
+        const credentialSignerMock = makeCredentialSignerMock()
+        const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo, credentialSignerMock)
 
-
-    
-     test('Ensure PasswordHasher return a boolean', async () => {
-        const implementBcrypter = new BcryptAdapter()
-        const spyRepoMemory = jest.spyOn(implementBcrypter, "compare")
-        const sut = new AuthenticateUserService(implementBcrypter, new UserRepositoryInMemory())
-          
         const data = {
-            email: "pepe@gmail.com",
-            password: "testmockado"
+            email: 'pepe@gmail.com',
+            password: 'testmockado'
         }
 
-      await sut.execute(data)
+        const result = await sut.execute(data)
 
-      const spyBCryptResult = await spyRepoMemory.mock.results[0].value
-
-      
-        expect(spyBCryptResult).toBeTruthy()
-      
-
-    })
-
-
-
-    test('Ensure PasswordHasher return a error if password not matchs', async () => {
-        const implementBcrypter = new BcryptAdapter()
-        const sut = new AuthenticateUserService(implementBcrypter, new UserRepositoryInMemory())
-          
-        const data = {
-            email: "pepe@gmail.com",
-            password: "testmockado32"
-        }
-
-       const search_result =  await sut.execute(data)
-
-       expect(search_result).toEqual(new PasswordDontMatch("Password doesn't match"))
-
-   
-      
-      
-
+        expect(result).toEqual({ ok: true, token: 'jwt_token_fake' })
+        expect(credentialSignerMock.sign).toHaveBeenCalledWith('user_id_fake')
     })
 })

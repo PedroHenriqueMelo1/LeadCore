@@ -1,54 +1,46 @@
-import { PasswordProtection } from "../../../domain/providers/PasswordProtection.ts"
-import {IUserRepository} from '../../../repository/users/protocols/contract.ts'
-import { LoginRequest } from "../protocols/LoginRequestData.ts"
-import { QueryNotFound } from "../../errors/QueryNotFound.ts"
-import { PasswordDontMatch } from "../../errors/PasswordDontMatch.ts"
+import { PasswordProtection } from '../../../domain/providers/PasswordProtection.ts'
+import { IUserRepository } from '../../../repository/users/protocols/contract.ts'
+import { LoginRequest } from '../protocols/LoginRequestData.ts'
+import { QueryNotFound } from '../../errors/QueryNotFound.ts'
+import { PasswordDontMatch } from '../../errors/PasswordDontMatch.ts'
+import { CredentialSignerPort } from '../../../domain/ports/CredentialAcessSigner.ts'
+import { IAuthenticateUserService, AuthResult } from '../protocols/IAuthenticateUserService.ts'
 
-export class AuthenticateUserService {
-private passwordProtection: PasswordProtection
-private repository: IUserRepository
+export class AuthenticateUserService implements IAuthenticateUserService {
+    private passwordProtection: PasswordProtection
+    private repository: IUserRepository
+    private credentialSigner: CredentialSignerPort
 
-  constructor(passwordProtection: PasswordProtection, userRepository: IUserRepository) {
-    this.passwordProtection = passwordProtection
-    this.repository = userRepository
-  }
+    constructor(
+        passwordProtection: PasswordProtection,
+        userRepository: IUserRepository,
+        credentialSigner: CredentialSignerPort
+    ) {
+        this.passwordProtection = passwordProtection
+        this.repository = userRepository
+        this.credentialSigner = credentialSigner
+    }
 
-   async execute(data: LoginRequest) {
-        
-      const {password, email} = data
+    async execute(data: LoginRequest): Promise<AuthResult> {
+        const { password, email } = data
 
-      const consultResult = await this.repository.findRegisterbylogin({email})
+        const consultResult = await this.repository.findRegisterbylogin({ email })
 
-      console.log(`Resultado da chamada do database ${JSON.stringify(consultResult, null, 2)}`)
-
-    
-          if(!consultResult?.hashedPassword) {
-
-
-        return new QueryNotFound(`${email}`)
-      }
-
-
-        const {hashedPassword, userId} =  consultResult
-
-
-  
-      
-
-      console.log(`Paramêtro senha: ${password} Paramêtro senha hasheada: ${hashedPassword}`)
-
-      const passwordCompare = await this.passwordProtection.compare(password, hashedPassword)
-
-        if(!passwordCompare) {
-
-          return new PasswordDontMatch("Password doesn't match")
+        if (!consultResult?.hashedPassword) {
+            return new QueryNotFound(`${email}`)
         }
 
-        
+        const { hashedPassword } = consultResult
 
-        return {
-          ok: true
+        const passwordCompare = await this.passwordProtection.compare(password, hashedPassword)
+
+
+        if (!passwordCompare) {
+            return new PasswordDontMatch()
         }
 
-  }
+        const token = this.credentialSigner.sign(consultResult.userId)
+
+        return { ok: true, token }
+    }
 }
