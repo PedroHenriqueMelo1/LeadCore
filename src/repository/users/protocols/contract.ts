@@ -2,7 +2,7 @@ import { UserDataToQuery } from "./query-data";
 
 export interface IUserRepository {
 
-     findregisterbylogin(data: UserDataToQuery): Promise<any>
+     findRegisterbylogin(data: UserDataToQuery): Promise<any>
 
 
 

@@ -7,17 +7,17 @@ import { UserDataToQuery } from "./protocols/query-data.ts";
 
 type User = {
    email: string
-   hashed_password: string
+   hashedPassword: string
 }
 
 export class UserRepositoryInMemory implements IUserRepository {
-   private users: User[] = [{email: "pepe@gmail.com", hashed_password: "$2b$10$8B4kxizUr2qeNEMcykf2e.Vl4irg5E0OWdBqeWAyQJfY.rCcaqu5S"}]
+   private users: User[] = [{email: "pepe@gmail.com", hashedPassword: "$2b$10$8B4kxizUr2qeNEMcykf2e.Vl4irg5E0OWdBqeWAyQJfY.rCcaqu5S"}]
 
    constructor() {
 
    }
 
-   findregisterbylogin(data: UserDataToQuery): Promise<any> {
+   findRegisterbylogin(data: UserDataToQuery): Promise<any> {
         
       
 

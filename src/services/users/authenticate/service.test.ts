@@ -1,5 +1,5 @@
-import { AuthenticateUserService } from "./AuthenticateUserService";
-import { UserRepositoryInMemory } from "../../../repository/users/IUserRepository-in-memory";
+import { AuthenticateUserService } from "./service";
+import { UserRepositoryInMemory } from "../../../repository/users/in-memory";
 import { BcryptAdapter } from "../../../infra/bcrypt/bcrypt";
 import { QueryNotFound } from "../../errors/QueryNotFound";
 import { PasswordDontMatch } from "../../errors/PasswordDontMatch";
@@ -9,7 +9,7 @@ describe('Test UserServices cases', () => {
 
     test('Ensure UserRepository has called with correct params', async () => {
         const fakeRepo = new UserRepositoryInMemory()
-        const spyRepoMemory = jest.spyOn(fakeRepo, "findregisterbylogin")
+        const spyRepoMemory = jest.spyOn(fakeRepo, "findRegisterbylogin")
         const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo)
           
         const data = {
@@ -20,13 +20,13 @@ describe('Test UserServices cases', () => {
      await sut.execute(data)
 
        
-       expect(spyRepoMemory).toHaveBeenCalledWith(data.email)
+       expect(spyRepoMemory).toHaveBeenCalledWith({email: data.email})
     })
 
 
     test('Ensure UserRepository return correct params', async () => {
         const fakeRepo = new UserRepositoryInMemory()
-        const spyRepoMemory = jest.spyOn(fakeRepo, "findregisterbylogin")
+        const spyRepoMemory = jest.spyOn(fakeRepo, "findRegisterbylogin")
         const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo)
           
         const data = {
@@ -49,7 +49,6 @@ describe('Test UserServices cases', () => {
 
     test('Ensure AuthenticateService return error if data no match', async () => {
         const fakeRepo = new UserRepositoryInMemory()
-        const spyRepo = jest.spyOn(fakeRepo, "findregisterbylogin")
         const sut = new AuthenticateUserService(new BcryptAdapter(), fakeRepo)
           
         const data = {
@@ -62,7 +61,7 @@ describe('Test UserServices cases', () => {
 
      
        
-       expect(search_result).toEqual(new QueryNotFound("Not found")) // Aqui validei se o serviço iria retornar uma instância de erro
+       expect(search_result).toEqual(new QueryNotFound(data.email)) // Aqui validei se o serviço iria retornar uma instância de erro
        // caso não encontrasse nenhum registro que batesse com o login.
       
 

@@ -6,7 +6,7 @@ import {IUserRepository} from './protocols/contract.ts'
 export class UserRepository implements IUserRepository{
 
 
-    async findregisterbylogin(data: UserDataToQuery) {
+    async findRegisterbylogin(data: UserDataToQuery) {
 
        
         try {

@@ -1,5 +1,5 @@
 import { MissingParamError } from "../errors/MissingFieldError.ts";
-import { LoginController } from "./LoginController.ts"
+import { LoginController } from "./login.ts"
 
 
 describe("LoginController date validy cases", () => {

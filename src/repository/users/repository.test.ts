@@ -4,7 +4,7 @@ describe("Suit case for Repository Users", () => {
     test("Ensure pg pool return data", async () => {
         const sut = new UserRepository()
 
-        const repository_consult = await sut.findregisterbylogin({email: 'pepe@gmail.com'})
+        const repositoryConsult = await sut.findRegisterbylogin({email: 'pepe@gmail.com'})
 
         expect(1 + 1).toBe(2)
     })
@@ -14,7 +14,7 @@ describe("Suit case for Repository Users", () => {
 
         const sut = new UserRepository()
 
-        const repository_consult = await sut.findregisterbylogin({email: 'pepe@gmail.com'})
+        const repositoryConsult = await sut.findRegisterbylogin({email: 'pepe@gmail.com'})
 
         expect(1 + 1).toBe(2)
     })
