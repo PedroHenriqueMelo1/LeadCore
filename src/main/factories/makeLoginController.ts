@@ -1,4 +1,4 @@
-import { LoginController } from "../../controllers/Login/login"
+import { LoginController } from "../../controllers/login/login"
 import { Controller } from "../../controllers/protocols/Controller"
 import { AuthenticateUserService } from "../../services/users/authenticate/service"
 import { BcryptAdapter } from "../../infra/bcrypt/bcrypt"
