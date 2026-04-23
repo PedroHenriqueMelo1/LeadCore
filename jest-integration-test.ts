@@ -9,7 +9,7 @@ const config: Config = {
   transform: {
     '.+\\.ts': 'ts-jest',
   },
-  testMatch: ['**/*.integration.spec.ts'],
+  testMatch: ['**/*.spec.ts'],
 };
 
 export default config;
