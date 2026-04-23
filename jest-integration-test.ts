@@ -1,6 +1,15 @@
-import config from "./jest.config";
-config.testMatch = ['**/*.spec.ts']
-module.exports = config
+// jest-integration-test.ts
+import type { Config } from 'jest';
 
+const config: Config = {
+  collectCoverageFrom: ['<rootDir>/src/**/*/*.ts'],
+  collectCoverage: false,
+  testEnvironment: 'node',
+  coverageProvider: 'v8',
+  transform: {
+    '.+\\.ts': 'ts-jest',
+  },
+  testMatch: ['**/*.integration.spec.ts'],
+};
 
-// definindo regra de teste, só rode testes que tenham spec.ts no final ou seja testes de integrçaões.
+export default config;
