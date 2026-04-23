@@ -1,3 +1,4 @@
+import { MissingParamError } from '../errors/MissingFieldError'
 import { RegisterController } from './register'
 
 describe('RegisterController', () => {
@@ -17,7 +18,7 @@ describe('RegisterController', () => {
       const result = await sut.handle(request)
       // assert
       expect(result.statusCode).toBe(400)
-      expect(result.body).toBeInstanceOf(Error)
+      expect(result.body).toBeInstanceOf(MissingParamError)
     })
   })
 })

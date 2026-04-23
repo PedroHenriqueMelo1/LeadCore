@@ -1,6 +1,6 @@
 
 import { Controller } from '../protocols/Controller'
-
+import { MissingParamError } from '../errors/MissingFieldError'
 
 export class RegisterController implements Controller {
 
@@ -15,7 +15,7 @@ export class RegisterController implements Controller {
             if(!body[field]) {
                 return {
                     statusCode: 400,
-                    body:  new Error(`${field}`)
+                    body:  new MissingParamError(`${field}`)
                 }
             }
         }
