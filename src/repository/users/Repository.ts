@@ -2,6 +2,7 @@ import pool from '../../config/database.ts'
 import { UserDataToQuery } from './protocols/query-data.ts'
 import { IUserRepository } from './protocols/contract.ts'
 import { RepositoryError } from './errors/RepositoryError.ts'
+import { logger } from '../../infra/logger/index.ts'
 
 export class UserRepository implements IUserRepository {
 
@@ -22,7 +23,9 @@ export class UserRepository implements IUserRepository {
             }
         }
         catch(err) {
+            logger.error(`Erro no repositório UserEmail: ${data.email} Erro: ${err}`)
             throw new RepositoryError('findRegisterbylogin', String(err))
+           
         }
     }
 }

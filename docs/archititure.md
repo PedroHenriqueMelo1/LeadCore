@@ -37,3 +37,9 @@ Também entendi a diferença entre DAO e Repository
 Criei algumas interfaces para facilitar e deixar a aplicação mais robusta.
 Aprendi também a criar um mock de database utilizando uma prática chamada "in-memory" basicamente em vez de eu lidar com a implementação real e banco de dados, utilizei um array e garanti que mock é igual o repositório com um contrato.
 Agora o serviço de Autenticação tem duas dependências, uma de validação de senhas usando o hash, outra para lidar com lógica de acesso do banco de dados
+
+
+
+Dia ? 
+
+Decidi usar o pino como logger apenas nas partes mais críticas do sistema por enquanto, futuramente vou evoluir
