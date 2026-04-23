@@ -15,7 +15,7 @@ export class RegisterController implements Controller {
             if(!body[field]) {
                 return {
                     statusCode: 400,
-                    body:  ''
+                    body:  new Error(`${field}`)
                 }
             }
         }
