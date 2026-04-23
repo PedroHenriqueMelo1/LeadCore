@@ -27,4 +27,15 @@ describe("Login Routes", () => {
             expect(res.body.token).toBeTruthy()
         })
     })
+
+
+    test("Should return a error on datainvalid", async () => {
+
+        await request(app)
+        .post('/api/login')
+        .send({
+            email: 'john_doe@gmail.com',
+        })
+        .expect(400)
+    })
 })
