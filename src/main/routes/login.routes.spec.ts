@@ -23,5 +23,8 @@ describe("Login Routes", () => {
             password: 'test123'
         })
         .expect(200)
+        .expect((res) => {
+            expect(res.body.token).toBeTruthy()
+        })
     })
 })
