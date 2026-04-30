@@ -43,3 +43,10 @@ Agora o serviço de Autenticação tem duas dependências, uma de validação de
 Dia ? 
 
 Decidi usar o pino como logger apenas nas partes mais críticas do sistema por enquanto, futuramente vou evoluir
+
+
+Entidade e Vos: 
+
+
+Entendi, seria mais ou menos assim então, vamos supor temos uma intenção de registro no nosso sistema, esse registro chega no controller -> passa pelo Service, o Service acopla  essa entidade de Usuário no fluxo dele antes de persistir no repositório por exemplo, e se existe essa entidade podemos concluir que os dados do req.body ainda não são nada praticamente,  só vira realmente um Usuário real do sistema a partir do momento em que a entidade é chamada com seus values objects, pra validar os dados antes de realmente se tornar uma entity, de 0-10 quanto está correto?
+
