@@ -1,6 +1,6 @@
 export class UserAlreadyExists extends Error {
-    constructor(Email: string) {
-        super(`A Register with Email already exists: ${Email}`)
+    constructor(uid: string) {
+        super(`A Register with Email already exists: UID: ${uid}`)
         this.name = 'UserAlreadyExists'
     }
 }

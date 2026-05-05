@@ -24,3 +24,33 @@
 {"level":50,"time":"2026-05-05T21:32:17.279Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro ao criar usuário pha.melo32@gmail.com: error: column \"name\" of relation \"users\" does not exist"}
 {"level":50,"time":"2026-05-05T21:32:18.227Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro ao criar usuário pha.melo32@gmail.com: error: column \"name\" of relation \"users\" does not exist"}
 {"level":50,"time":"2026-05-05T21:33:06.006Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro ao criar usuário pha.melo32@gmail.com: error: column \"name\" of relation \"users\" does not exist"}
+{"level":50,"time":"2026-05-05T21:44:56.173Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:44:56.982Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:44:57.400Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:44:57.594Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:02.189Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:02.774Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:03.164Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:03.397Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:05.163Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:05.522Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:05.777Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:05.876Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:06.072Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:06.168Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:06.563Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:06.715Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:06.850Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:06.968Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:07.094Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:07.256Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:07.366Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:07.467Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:07.586Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:07.701Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:07.797Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:07.915Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:08.059Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:08.178Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:08.810Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T21:45:37.680Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}

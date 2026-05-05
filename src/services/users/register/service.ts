@@ -3,6 +3,7 @@ import { UserInput } from '../../../domain/User/protocol'
 import { IUserRepository } from '../../../repository/users/protocols/contract.ts'
 import { PasswordProtection } from '../../../domain/providers/PasswordProtection'
 import { IRegisterUserService, RegisterResult } from './protocol'
+import { UserAlreadyExists } from '../../errors/UserAlreadyExists.ts'
 
 export class RegisterUserService implements IRegisterUserService {
     constructor(
@@ -19,7 +20,7 @@ export class RegisterUserService implements IRegisterUserService {
 
         const existing = await this.repository.findRegisterbylogin({ email: data.email })
         if (existing) {
-            return existing as any
+           return new UserAlreadyExists(existing.userId)
         }
 
         const hashedPassword = await this.passwordHasher.hash(data.password)

@@ -2,6 +2,7 @@
 import { Controller } from '../protocols/Controller'
 import { MissingParamError } from '../errors/MissingFieldError'
 import { IRegisterUserService } from '../../services/users/register/protocol'
+import { UserAlreadyExists } from '../../services/errors/UserAlreadyExists'
 
 export class RegisterController implements Controller {
 
@@ -30,7 +31,7 @@ export class RegisterController implements Controller {
 
         const result = await this.service.execute(body)
 
-        if (result instanceof Error) {
+        if (result instanceof UserAlreadyExists) {
             return { statusCode: 400, body: result }
         }
 

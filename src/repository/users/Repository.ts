@@ -11,7 +11,7 @@ export class UserRepository implements IUserRepository {
     async findRegisterbylogin(data: UserDataToQuery) {
         try {
             const queryResult = await pool.query(
-                'SELECT * FROM users WHERE login = $1',
+                'SELECT * FROM users WHERE email = $1',
                 [data.email]
             )
 
@@ -25,7 +25,7 @@ export class UserRepository implements IUserRepository {
             }
         }
         catch(err) {
-            logger.error(`Erro no repositório UserEmail: ${data.email} Erro: ${err}`)
+            logger.error(`Erro no repositório UserEmail: Método findregisterbyLogin:  ${data.email} Erro: ${err}`)
             throw new RepositoryError('findRegisterbylogin', String(err))
         }
     }
