@@ -2,9 +2,9 @@ import pool from '../../config/database.ts'
 import { UserDataToQuery } from './protocols/query-data.ts'
 import { IUserRepository } from './protocols/contract.ts'
 import { RepositoryError } from './errors/RepositoryError.ts'
-import { DuplicateEmailError } from './errors/DuplicateEmailError.ts'
+import { DuplicateEmailError } from './errors/duplicateEmailError.ts'
 import { logger } from '../../infra/logger/index.ts'
-import { UserEntity } from '../../../domain/User/user.ts'
+import { UserEntity } from '../../domain/User/user.ts'
 
 export class UserRepository implements IUserRepository {
 
