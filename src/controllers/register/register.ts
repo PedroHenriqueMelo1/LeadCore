@@ -1,10 +1,11 @@
 
 import { Controller } from '../protocols/Controller'
 import { MissingParamError } from '../errors/MissingFieldError'
+import { IRegisterUserService } from '../../services/users/register/protocol'
 
 export class RegisterController implements Controller {
 
-    constructor() {}
+    constructor(private service: IRegisterUserService) {}
 
     async handle(request: any) {
         const { body } = request
@@ -20,9 +21,11 @@ export class RegisterController implements Controller {
             }
         }
 
-         
+        const result = await this.service.execute(body)
 
-
+        if (result instanceof Error) {
+            return { statusCode: 400, body: result }
+        }
 
         return { statusCode: 200, body: { message: "register created"} }
     }
