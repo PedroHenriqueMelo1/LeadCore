@@ -43,7 +43,7 @@ describe('Test UserServices cases', () => {
         const returnSpyRepoMemory = await spyRepoMemory.mock.results[0].value
 
         expect(returnSpyRepoMemory).toEqual(expect.objectContaining({
-            email: 'pepe@gmail.com'
+            userId: 'user_id_fake'
         }))
     })
 

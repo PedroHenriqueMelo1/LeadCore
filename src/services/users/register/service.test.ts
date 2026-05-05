@@ -1,16 +1,22 @@
 import { RegisterUserService } from './service'
 import { UserInput } from '../../../domain/User/protocol'
+import { PasswordProtection } from '../../../domain/providers/PasswordProtection'
 
 const makeUserRepositoryMock = () => ({
     create: jest.fn(),
-    findByEmail: jest.fn()
+    findRegisterbylogin: jest.fn().mockResolvedValue(null)
 })
+
+const makePasswordHasherMock = () => ({
+    hash: jest.fn().mockResolvedValue('hashed_password')
+}) as any as PasswordProtection
 
 describe('RegisterUserService', () => {
     describe('Validation', () => {
         test('Ensure return InvalidEmailError if email is invalid', async () => {
             const repositoryMock = makeUserRepositoryMock()
-            const sut = new RegisterUserService(repositoryMock as any)
+            const passwordHasherMock = makePasswordHasherMock()
+            const sut = new RegisterUserService(repositoryMock as any, passwordHasherMock)
 
             const input: UserInput = {
                 name: 'any_name',
@@ -28,7 +34,8 @@ describe('RegisterUserService', () => {
 
         test('Ensure return InvalidNameError if name is empty', async () => {
             const repositoryMock = makeUserRepositoryMock()
-            const sut = new RegisterUserService(repositoryMock as any)
+            const passwordHasherMock = makePasswordHasherMock()
+            const sut = new RegisterUserService(repositoryMock as any, passwordHasherMock)
 
             const input: UserInput = {
                 name: '',
