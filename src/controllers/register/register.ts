@@ -10,6 +10,13 @@ export class RegisterController implements Controller {
     async handle(request: any) {
         const { body } = request
 
+        if (!body) {
+            return {
+                statusCode: 400,
+                body: new MissingParamError('body')
+            }
+        }
+
         const fields = ["name", "cpf", "email", "password", "passwordConfirmation"]
 
         for(const field of fields) {

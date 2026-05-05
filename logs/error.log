@@ -14,3 +14,13 @@
 {"level":50,"time":1777553502812,"pid":3680,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: test@gmail.com Erro: Error: Connection failed"}
 {"level":50,"time":1777555240807,"pid":2148,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: test@gmail.com Erro: Error: Connection failed"}
 {"level":50,"time":1777555593357,"pid":15908,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: test@gmail.com Erro: Error: Connection failed"}
+{"level":50,"time":1778014721356,"pid":9616,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: test@gmail.com Erro: Error: Connection failed"}
+{"level":50,"time":1778014843680,"pid":16928,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: test@gmail.com Erro: Error: Connection failed"}
+{"level":50,"time":1778014873382,"pid":21744,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: test@gmail.com Erro: Error: Connection failed"}
+{"level":50,"time":1778014901547,"pid":20048,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: test@gmail.com Erro: Error: Connection failed"}
+{"level":50,"time":"2026-05-05T21:11:39.874Z","pid":23740,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: test@gmail.com Erro: Error: Connection failed"}
+{"level":50,"time":"2026-05-05T21:16:15.764Z","pid":27268,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: test@gmail.com Erro: Error: Connection failed"}
+{"level":50,"time":"2026-05-05T21:22:39.921Z","pid":11308,"hostname":"DESKTOP-3IS7SHA","msg":"Erro ao criar usuário test@test.com: error: column \"name\" of relation \"users\" does not exist"}
+{"level":50,"time":"2026-05-05T21:32:17.279Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro ao criar usuário pha.melo32@gmail.com: error: column \"name\" of relation \"users\" does not exist"}
+{"level":50,"time":"2026-05-05T21:32:18.227Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro ao criar usuário pha.melo32@gmail.com: error: column \"name\" of relation \"users\" does not exist"}
+{"level":50,"time":"2026-05-05T21:33:06.006Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro ao criar usuário pha.melo32@gmail.com: error: column \"name\" of relation \"users\" does not exist"}

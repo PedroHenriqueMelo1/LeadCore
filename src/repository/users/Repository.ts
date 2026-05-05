@@ -33,7 +33,7 @@ export class UserRepository implements IUserRepository {
     async create(user: UserEntity, hashedPassword: string) {
         try {
             const queryResult = await pool.query(
-                `INSERT INTO users (name, cpf, email, password, password_confirmation)
+                `INSERT INTO users (name, cpf, email, password)
                  VALUES ($1, $2, $3, $4, $5)
                  RETURNING id`,
                 [
@@ -41,7 +41,7 @@ export class UserRepository implements IUserRepository {
                     user.cpf,
                     user.email.value,
                     hashedPassword,
-                    user.passwordConfirmation
+        
                 ]
             )
 
