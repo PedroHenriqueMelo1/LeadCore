@@ -2,7 +2,7 @@ import pool from '../../config/database.ts'
 import { UserDataToQuery } from './protocols/query-data.ts'
 import { IUserRepository } from './protocols/contract.ts'
 import { RepositoryError } from './errors/RepositoryError.ts'
-import { DuplicateEmailError } from './errors/duplicateEmailError.ts'
+import { DuplicatedRegister } from './errors/duplicateRegister.ts'
 import { logger } from '../../infra/logger/index.ts'
 import { UserEntity } from '../../domain/User/user.ts'
 
@@ -34,7 +34,7 @@ export class UserRepository implements IUserRepository {
         try {
             const queryResult = await pool.query(
                 `INSERT INTO users (name, cpf, email, password)
-                 VALUES ($1, $2, $3, $4, $5)
+                 VALUES ($1, $2, $3, $4)
                  RETURNING id`,
                 [
                     user.name.value,
@@ -49,7 +49,7 @@ export class UserRepository implements IUserRepository {
         }
         catch(err: any) {
             if (err.code === '23505') {
-                throw new DuplicateEmailError(user.email.value)
+                return new DuplicatedRegister("Email ou CPF duplicados.")
             }
             logger.error(`Erro ao criar usuário ${user.email.value}: ${err}`)
             throw new RepositoryError('create', String(err))

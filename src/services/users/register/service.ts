@@ -23,10 +23,17 @@ export class RegisterUserService implements IRegisterUserService {
            return new UserAlreadyExists(existing.userId)
         }
 
+
         const hashedPassword = await this.passwordHasher.hash(data.password)
 
-        await this.repository.create(userResult, hashedPassword)
 
+        const result = await this.repository.create(userResult, hashedPassword)
+
+        if(result instanceof Error ) {
+
+            return result
+        }
+    
         return userResult
-    }
+      }
 }

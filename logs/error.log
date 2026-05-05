@@ -54,3 +54,4 @@
 {"level":50,"time":"2026-05-05T21:45:08.178Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
 {"level":50,"time":"2026-05-05T21:45:08.810Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
 {"level":50,"time":"2026-05-05T21:45:37.680Z","pid":24100,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: pha.melo32@gmail.com Erro: error: column \"login\" does not exist"}
+{"level":50,"time":"2026-05-05T22:00:42.523Z","pid":22112,"hostname":"DESKTOP-3IS7SHA","msg":"Erro ao criar usuário pha.melo32@gmail.com: error: INSERT has more expressions than target columns"}
