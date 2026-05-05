@@ -1,5 +1,6 @@
 import { IUserRepository } from './protocols/contract.ts'
 import { UserDataToQuery } from './protocols/query-data.ts'
+import { UserEntity } from '../../domain/User/user.ts'
 
 type User = {
     email: string
@@ -14,8 +15,18 @@ export class UserRepositoryInMemory implements IUserRepository {
         userId: 'user_id_fake'
     }]
 
-    findRegisterbylogin(data: UserDataToQuery): Promise<any> {
+    findRegisterbylogin(data: UserDataToQuery) {
         const userFound = this.users.find(user => user.email === data.email)
-        return Promise.resolve(userFound)
+        return Promise.resolve(userFound ? { userId: userFound.userId, hashedPassword: userFound.hashedPassword } : null)
+    }
+
+    create(user: UserEntity, hashedPassword: string) {
+        const newUser: User = {
+            email: user.email.value,
+            hashedPassword,
+            userId: `user_${this.users.length + 1}_fake`
+        }
+        this.users.push(newUser)
+        return Promise.resolve({ userId: newUser.userId })
     }
 }

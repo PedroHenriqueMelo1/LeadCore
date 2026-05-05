@@ -1,0 +1,31 @@
+import { UserEntity } from '../../../domain/User/user'
+import { UserInput } from '../../../domain/User/protocol'
+import { IUserRepository } from '../../../repository/users/protocols/contract.ts'
+import { PasswordProtection } from '../../../domain/providers/PasswordProtection'
+import { IRegisterUserService, RegisterResult } from './protocol'
+
+export class RegisterUserService implements IRegisterUserService {
+    constructor(
+        private repository: IUserRepository,
+        private passwordHasher: PasswordProtection
+    ) {}
+
+    async execute(data: UserInput): Promise<RegisterResult> {
+        const userResult = UserEntity.create(data)
+
+        if (userResult instanceof Error) {
+            return userResult
+        }
+
+        const existing = await this.repository.findRegisterbylogin({ email: data.email })
+        if (existing) {
+            return existing as any
+        }
+
+        const hashedPassword = await this.passwordHasher.hash(data.password)
+
+        await this.repository.create(userResult, hashedPassword)
+
+        return userResult
+    }
+}
