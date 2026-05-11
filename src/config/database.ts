@@ -5,8 +5,8 @@ const { Pool } = pg
  const pool = new Pool({
   host: 'localhost',
   port: 5432,
-  user: 'root',
-  password: 'root',
+  user: 'postgres',
+  password: 'Pedro95590',
   database: 'mydb'
 })
 
