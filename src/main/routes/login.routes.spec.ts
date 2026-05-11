@@ -5,10 +5,10 @@ describe("Login Routes", () => {
     test("Should return 404 if not found", async () => {
 
         await request(app)
-        .get('/api/login')
+        .post('/api/login')
         .send({
-            email: 'pha.melo32@gmail.com',
-            password: 'Pedro95590@'
+            email: 'nonexistent_email_12345678@gmail.com',
+            password: 'anypassword'
         })
         .expect(404)
     })
@@ -17,9 +17,9 @@ describe("Login Routes", () => {
       test("Should return a token on sucess", async () => {
 
         await request(app)
-        .get('/api/login')
+        .post('/api/login')
         .send({
-            email: 'pha.melo3222@gmail.com',
+            email: 'test_email@gmail.com',
             password: 'test123'
         })
         .expect(200)
@@ -32,7 +32,7 @@ describe("Login Routes", () => {
     test("Should return a error on datainvalid", async () => {
 
         await request(app)
-        .get('/api/login')
+        .post('/api/login')
         .send({
             email: 'john_doe@gmail.com',
         })

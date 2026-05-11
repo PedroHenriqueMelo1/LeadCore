@@ -103,3 +103,5 @@
 {"level":50,"time":"2026-05-11T18:16:38.199Z","pid":14460,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  pha.melo3222@gmail.com Erro: error: database \"mydb\" does not exist"}
 {"level":50,"time":"2026-05-11T18:33:29.062Z","pid":14460,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  pha.melo3222@gmail.com Erro: error: database \"mydb\" does not exist"}
 {"level":50,"time":"2026-05-11T18:33:29.934Z","pid":14460,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  pha.melo3222@gmail.com Erro: error: database \"mydb\" does not exist"}
+{"level":50,"time":"2026-05-11T20:29:35.567Z","pid":30052,"hostname":"DESKTOP-3IS7SHA","msg":"Erro ao criar usuário test_1778531374531@gmail.com: error: column \"name\" of relation \"users\" does not exist"}
+{"level":50,"time":"2026-05-11T20:31:00.823Z","pid":30052,"hostname":"DESKTOP-3IS7SHA","msg":"Erro ao criar usuário test_1778531460714@gmail.com: error: column \"name\" of relation \"users\" does not exist"}

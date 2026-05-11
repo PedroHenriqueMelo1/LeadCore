@@ -3,5 +3,5 @@ import { adaptRoute } from "../adapters/express-route-adapter";
 import { makeLoginController } from "../factories/makeLoginController";
 
 export default (router: Router): void => {
-router.get('/login', adaptRoute(makeLoginController()))
+router.post('/login', adaptRoute(makeLoginController()))
 }
