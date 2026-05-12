@@ -5,7 +5,8 @@ import { QueryNotFound } from '../../errors/QueryNotFound'
 import { PasswordDontMatch } from '../../errors/PasswordDontMatch'
 
 const makeCredentialSignerMock = () => ({
-    sign: jest.fn().mockReturnValue('jwt_token_fake')
+    sign: jest.fn().mockReturnValue('jwt_token_fake'),
+    verify: jest.fn()
 })
 
 describe('Test UserServices cases', () => {
