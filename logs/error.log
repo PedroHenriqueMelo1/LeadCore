@@ -105,3 +105,18 @@
 {"level":50,"time":"2026-05-11T18:33:29.934Z","pid":14460,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  pha.melo3222@gmail.com Erro: error: database \"mydb\" does not exist"}
 {"level":50,"time":"2026-05-11T20:29:35.567Z","pid":30052,"hostname":"DESKTOP-3IS7SHA","msg":"Erro ao criar usuário test_1778531374531@gmail.com: error: column \"name\" of relation \"users\" does not exist"}
 {"level":50,"time":"2026-05-11T20:31:00.823Z","pid":30052,"hostname":"DESKTOP-3IS7SHA","msg":"Erro ao criar usuário test_1778531460714@gmail.com: error: column \"name\" of relation \"users\" does not exist"}
+{"level":50,"time":"2026-05-11T23:55:40.172Z","pid":16312,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  test@gmail.com Erro: Error: Connection failed"}
+{"level":50,"time":"2026-05-12T00:04:49.392Z","pid":20760,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  test@gmail.com Erro: Error: Connection failed"}
+{"level":50,"time":"2026-05-12T00:11:05.181Z","pid":860,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  test@gmail.com Erro: Error: Connection failed"}
+{"level":50,"time":"2026-05-12T00:11:40.640Z","pid":22808,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  test@gmail.com Erro: Error: Connection failed"}
+{"level":50,"time":"2026-05-12T00:15:25.940Z","pid":10740,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  test@gmail.com Erro: Error: Connection failed"}
+{"level":50,"time":"2026-05-12T00:18:43.493Z","pid":22600,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  test@gmail.com Erro: Error: Connection failed"}
+{"level":50,"time":"2026-05-12T00:19:07.986Z","pid":18080,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  test@gmail.com Erro: Error: Connection failed"}
+{"level":50,"time":"2026-05-12T00:19:34.347Z","pid":13600,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  test@gmail.com Erro: Error: Connection failed"}
+{"level":50,"time":"2026-05-12T00:19:56.569Z","pid":22660,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  test@gmail.com Erro: Error: Connection failed"}
+{"level":50,"time":"2026-05-12T00:24:08.419Z","pid":28876,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  test@gmail.com Erro: Error: Connection failed"}
+{"level":50,"time":"2026-05-12T17:36:20.035Z","pid":5592,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  pha.melo3222@gmail.com Erro: AggregateError"}
+{"level":50,"time":"2026-05-12T17:36:20.950Z","pid":5592,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  pha.melo3222@gmail.com Erro: AggregateError"}
+{"level":50,"time":"2026-05-12T17:42:54.939Z","pid":25688,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  pha.melo3222@gmail.com Erro: AggregateError"}
+{"level":50,"time":"2026-05-12T17:43:17.527Z","pid":2692,"hostname":"DESKTOP-3IS7SHA","msg":"Erro no repositório UserEmail: Método findregisterbyLogin:  pha.melo3222@gmail.com Erro: AggregateError"}
+{"level":50,"time":"2026-05-12T17:47:21.664Z","pid":25144,"hostname":"DESKTOP-3IS7SHA","msg":"{Repository: User, Method: findRegisterByLogin, DatabaseIssue: true, details: ECONNREFUSED"}

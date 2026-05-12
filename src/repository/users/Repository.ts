@@ -24,9 +24,16 @@ export class UserRepository implements IUserRepository {
                 hashedPassword: queryResult.rows[0].password
             }
         }
-        catch(err) {
-            logger.error(`Erro no repositório UserEmail: Método findregisterbyLogin:  ${data.email} Erro: ${err}`)
-            throw new RepositoryError('findRegisterbylogin', String(err))
+        catch(err: any) {
+            if(err.code == 'ECONNREFUSED') {
+                 logger.error(`{Repository: User, Method: findRegisterByLogin, DatabaseIssue: true, details: ${err.code}`)
+                 throw new RepositoryError('findRegisterbylogin', String(err))
+            }
+            
+                logger.error(`{Repository: User, Method: findRegisterByLogin, DatabaseIssue: Unknown, details: ${err}`)
+                throw new RepositoryError('findRegisterbylogin', String(err))
+
+          
         }
     }
 
