@@ -4,7 +4,9 @@ import {Request, Response} from 'express'
 export const adaptRoute = (controller: Controller) => {
     return async (req: Request, res: Response) => {
         const httpRequest = {
-            body: req.body
+            body: req.body,
+            params: req.params,
+            headers: req.headers
         }
 
         try {
