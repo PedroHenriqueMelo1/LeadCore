@@ -1,4 +1,4 @@
-import { exec } from 'node:child_process'
+
 import pool from '../config/database'
 
 const EVOLUTION_URL = process.env.EVOLUTION_API_URL || 'http://localhost:8080'
@@ -9,10 +9,7 @@ interface CheckResult {
   error?: string
 }
 
-interface PreFlightResult{
-    isReady: boolean
-    dependencies: CheckResult[]
-}
+
 
 const CHECK_TIMEOUT = 5000
 
