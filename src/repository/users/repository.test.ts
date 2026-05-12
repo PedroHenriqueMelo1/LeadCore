@@ -1,5 +1,4 @@
 import { UserRepository } from './Repository'
-import { RepositoryError } from './errors/RepositoryError'
 
 jest.mock('../../config/database.ts', () => ({
     __esModule: true,
