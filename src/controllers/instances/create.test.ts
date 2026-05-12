@@ -1,5 +1,4 @@
 import { CreateInstanceController } from './create'
-import { CreateInstanceService } from '../../services/instances/create/service'
 import { InstanceLimitReached } from '../../services/errors/InstanceLimitReached'
 
 const makeServiceMock = () => ({

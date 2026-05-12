@@ -25,7 +25,7 @@ describe('Suit case for Repository Users', () => {
         const result = await sut.findRegisterbylogin({ email: 'pepe@gmail.com' })
 
         expect(pool.query).toHaveBeenCalledWith(
-            'SELECT * FROM users WHERE login = $1',
+            'SELECT * FROM users WHERE email = $1',
             ['pepe@gmail.com']
         )
         expect(result).toEqual({

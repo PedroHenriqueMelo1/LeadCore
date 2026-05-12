@@ -1,5 +1,4 @@
 import { SendTextController } from './sendText'
-import { MissingParamError } from '../../controllers/errors/MissingFieldError'
 import { InstanceNotFound } from '../../services/errors/InstanceNotFound'
 import { InstanceNotOwned } from '../../services/errors/InstanceNotOwned'
 
