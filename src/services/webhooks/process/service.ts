@@ -7,12 +7,12 @@ export class ProcessWebhookService {
     ) {}
 
     async execute(body: any) {
-        logger.info({ event: 'evolution_webhook', payload: body })
+        logger.error({ event: 'evolution_webhook', payload: body })
 
         const eventType = body.event
 
         // Só processamos o evento message.upsert
-        if (eventType !== 'message.upsert') {
+        if (eventType !== 'messages.upsert') {
             return {
                 received: true,
                 eventType,
@@ -21,8 +21,14 @@ export class ProcessWebhookService {
             }
         }
 
+
+
+
+
         const remoteJid = body.data?.key?.remoteJid
         const instanceName = body.instance
+
+        console.log(`SERVICE EXECUTANDO, EVENTO: message.upsert da instância ${instanceName} JID: ${remoteJid}`)
 
         if (!remoteJid) {
             logger.warn({ msg: 'Webhook message.upsert sem remoteJid', payload: body })
