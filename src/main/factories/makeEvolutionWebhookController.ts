@@ -1,8 +1,10 @@
 import { Controller } from '../../controllers/protocols/Controller'
 import { EvolutionWebhookController } from '../../controllers/webhooks/evolution'
 import { ProcessWebhookService } from '../../services/webhooks/process/service'
+import { LeadRepository } from '../../repository/leads/Repository'
 
 export const makeEvolutionWebhookController = (): Controller => {
-    const processWebhookService = new ProcessWebhookService()
+    const leadRepository = new LeadRepository()
+    const processWebhookService = new ProcessWebhookService(leadRepository)
     return new EvolutionWebhookController(processWebhookService)
 }
