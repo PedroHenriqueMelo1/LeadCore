@@ -1,6 +1,6 @@
 # ChatP Back-End — Documentação da Arquitetura
 
-> Última atualização: 2026-05-11 | 91 testes, 0 falhas | TypeScript compila limpo
+> Última atualização: 2026-05-13 | 91 testes, 0 falhas | TypeScript compila limpo
 
 ---
 
@@ -528,6 +528,20 @@ CREATE TABLE instances (
 
 ---
 
+### Tabela: `leads`
+
+```sql
+CREATE TABLE leads (
+    id SERIAL PRIMARY KEY,
+    remote_jid VARCHAR(255) NOT NULL UNIQUE,   -- identificador do contato no WhatsApp (ex: 5511999999999@s.whatsapp.net)
+    instance_name VARCHAR(255) NOT NULL,        -- nome da instância que originou o evento
+    status VARCHAR(30) NOT NULL DEFAULT 'em_atendimento',  -- em_atendimento | humano | finalizado
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW()
+);
+```
+
+---
 ## 9. Configuração — Variáveis de Ambiente (.env)
 
 ```bash
@@ -660,3 +674,121 @@ npx jest --coverage               # com relatório de cobertura
 4. **Error as Values** — erros de negócio são retornados, não lançados
 5. **Composition Root** — factories em `main/factories/` são o único ponto de wiring
 6. **Convention over Configuration** — auto-discovery de rotas, barrel exports
+
+---
+
+## 14. Fluxo de Processamento de Leads — Webhook Evolution
+
+### Conceito
+
+Quando a Evolution API envia um webhook do tipo `message.upsert`, o back-end extrai o `remoteJid` (identificador único do contato no WhatsApp) e o nome da instância para determinar o **estado do lead** no banco de dados.
+
+### Máquina de Estados do Lead
+
+```
+┌──────────┐     message.upsert     ┌─────────────────┐
+│ INICIAR  │◄──────────────────────│ Lead NÃO existe  │
+│ (estado  │                        │ no banco         │
+│  virtual) │                        └─────────────────┘
+└────┬─────┘
+     │ INSERT status='em_atendimento'
+     ▼
+┌──────────────────┐
+│ EM_ATENDIMENTO   │──► Lead está no funil, próximos passos automatizados
+└──────┬───────────┘
+       │
+       │ (humano assume conversa)
+       ▼
+┌──────────────────┐
+│ HUMANO           │──► Humano conversando, automação pausada (negligencia ações)
+└──────┬───────────┘
+       │
+       │ (conversa encerrada)
+       ▼
+┌──────────────────┐
+│ FINALIZADO       │──► Lead concluído, nenhuma ação pendente
+└──────────────────┘
+```
+
+### Fluxograma do ProcessWebhookService
+
+```
+┌──────────────────────┐
+│ Evolution API        │
+│ POST /webhooks/      │
+│ evolution            │
+└──────────┬───────────┘
+           │ body: { event, data, instance }
+           ▼
+┌──────────────────────────────────────────────┐
+│ ProcessWebhookService.execute(body)           │
+│                                                │
+│ 1. event !== "message.upsert"?                │
+│    └── SIM → return { action: "ignored" }     │
+│                                                │
+│ 2. Extrai remoteJid (data.key.remoteJid)      │
+│    Extrai instanceName (instance)              │
+│    └── ausente? → return { action: "ignored" }│
+│                                                │
+│ 3. leadRepository.findByRemoteJid(remoteJid)  │
+│    ┌──────────────────────────────────────────┐│
+│    │ PostgreSQL: SELECT * FROM leads          ││
+│    │ WHERE remote_jid = $1                    ││
+│    └──────────────────────────────────────────┘│
+│                                                │
+│ 4. Decisão:                                    │
+│    ┌─ null (lead não existe)                  │
+│    │  └── INSERT status="em_atendimento"      │
+│    │      return { action: "iniciar" }        │
+│    │                                           │
+│    └─ lead existe                             │
+│       └── return {                            │
+│            action: lead.status                │
+│            (em_atendimento | humano |         │
+│             finalizado)                       │
+│          }                                     │
+└──────────────────────────────────────────────┘
+```
+
+### Decisão por Estado (resumo)
+
+| Estado retornado | Significado | Ação esperada do caller |
+|---|---|---|
+| `iniciar` | Lead NUNCA foi visto — acabou de ser criado com status `em_atendimento` | Iniciar funil de atendimento |
+| `em_atendimento` | Lead já existe e está no funil | Continuar ou repetir etapa do funil |
+| `humano` | Um humano assumiu a conversa | **Não fazer nada** — pausar automação |
+| `finalizado` | Lead já foi concluído | **Não fazer nada** — lead encerrado |
+
+### Estrutura de arquivos (novos)
+
+```
+src/
+├── domain/ports/
+│   └── LeadRepository.ts          # Interface ILeadRepository
+├── repository/leads/
+│   └── Repository.ts              # Implementação PostgreSQL
+├── migrations/
+│   └── createLeads.ts             # CREATE TABLE leads
+├── services/webhooks/process/
+│   └── service.ts                 # ProcessWebhookService (modificado)
+└── main/factories/
+    └── makeEvolutionWebhookController.ts  # Wiring (modificado)
+```
+
+### Padrão de dependências
+
+```
+domain/ports/LeadRepository.ts     ◄── define a interface (porta)
+        ▲
+        │ implements
+        │
+repository/leads/Repository.ts     ◄── implementação PostgreSQL
+        ▲
+        │ injected via constructor
+        │
+services/webhooks/process/service.ts  ◄── lógica de negócio
+        ▲
+        │ instantiated by
+        │
+main/factories/makeEvolutionWebhookController.ts  ◄── composition root
+```
