@@ -1,24 +1,23 @@
 
 export interface LeadSession {
     remoteJid: string, 
-    step: string,
+    step: number,
     instance: string,
     data: {
-        out_messages: [string], // <- mensagens que foram enviadas
-        in_messages: [string], // <- mensagens que foram recebidas
+        out_messages: string[] , // <- mensagens que foram enviadas
+        in_messages: string[] , // <- mensagens que foram recebidas
     }
 }
 
 export interface LeadRepositoryMongo {
-     findByRemoteJid(remoteJid: string): Promise<LeadSession | null>
+     findLeadSession(remoteJid: string, instance: string): Promise<LeadSession | Error>
 
+     createLeadSession(remoteJid: string, instance: string): Promise<boolean | null | Error>
 
-     create(remoteJid: string, instance: string): Promise<boolean | null | Error>
+     deleteLeadSession(remoteJid: string, instance: string): Promise<boolean | Error>
 
-     
-     delete(remoteJid: string, instance: string): Promise<boolean | Error>
+     updateMessages(remoteJid: string, instance: string, message: string, direction: 'OUT' | 'IN'): Promise<boolean | Error>
 
-
-     alterByJid(remoteJid: string, instace: string): Promise<boolean | Error>
+     updateStep(remoteJid: string, instance: string, message: string): Promise<boolean | Error>
     
 }
