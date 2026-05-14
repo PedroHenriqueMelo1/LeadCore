@@ -1,14 +1,24 @@
 
+interface LeadSession {
+    remoteJid: string, 
+    step: string,
+    instance: string,
+    data: {
+        out_messages: [string], // <- mensagens que foram enviadas
+        in_messages: [string], // <- mensagens que foram recebidas
+    }
+}
+
 export interface LeadRepositoryMongo {
-     findByRemoteJid(remoteJid: string): Promise<any>
+     findByRemoteJid(remoteJid: string): Promise<LeadSession | null>
 
 
-     create(remoteJid: string, instance: string): Promise<any>
+     create(remoteJid: string, instance: string): Promise<boolean | null | Error>
 
      
-     delete(remoteJid: string, instance: string): Promise<any>
-     
+     delete(remoteJid: string, instance: string): Promise<boolean | Error>
 
-     alterByjid(remoteJid: string, instace: string): Promise<any>
+
+     alterByJid(remoteJid: string, instace: string): Promise<boolean | Error>
     
 }
