@@ -1,5 +1,5 @@
 
-interface LeadSession {
+export interface LeadSession {
     remoteJid: string, 
     step: string,
     instance: string,
