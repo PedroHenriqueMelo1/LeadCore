@@ -6,20 +6,24 @@ import { LeadRepository } from "../../repository/leads/repository";
 
 
 describe('Evolution WebHook Controller', () => {
+ const EvolutionController = new EvolutionWebhookController(new ProcessWebhookService(new LeadRepository)) 
 
+     test('Early Return if event is different of message.upsert', async () => {
 
-     test('Testing evo controller', async () => {
-        const EvolutionController = new EvolutionWebhookController(new ProcessWebhookService(new LeadRepository)) // utilizando implementação conccreta
           
 
-        const request = {body: {event: 'messages.upsrt'}}
+        const request = {body: {event: 'messages.upert', data: {key: '5511910937039@s.whatsapp.net'}, instance: 'Pedro'}}
 
         const {body} = await EvolutionController.handle(request)
 
 
 
-            expect((body as {received: boolean}).received).toBe(true)
+            expect((body as {action: string}).action).toBe('ignored')
+  
 
      })
    
+     
+
+
 })
