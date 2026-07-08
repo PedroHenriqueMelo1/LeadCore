@@ -1,7 +1,7 @@
 
-# Garimpo
+# LeadCore
 
-Este projeto tem como objetivo atrair empresas e negócios interessados em prospectar novos clientes atráves de contatos diretos, utilizando base de dados e racionalização a partir de agentes para criar listas de contatos com o maior potencial de retorno.
+Este projeto tem como objetivo capacitar empresas e negócios que dependem de soluções para classificar um Lead, atráves de dados obtidos por interação.
 
 
 ## Acknowledgements
