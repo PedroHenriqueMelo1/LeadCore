@@ -1,7 +1,7 @@
 
 # LeadCore
 
-Este projeto tem como objetivo capacitar empresas e negócios que dependem de soluções para classificar um Lead, atráves de dados obtidos por interação.
+Este projeto tem como objetivo capacitar empresas e negócios que dependem de soluções para classificar um Lead, atráves de dados obtidos por interação utilizando o Whatsapp como meio de comunicação.
 
 
 ## Acknowledgements
